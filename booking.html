@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EUPHORIA | Complete Your Booking</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.png">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div id="loader">Loading...</div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-mobile-alt me-2"></i>Prestige<span>Mobile</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="phones.html">Phones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item" id="profileNavItem" style="display: none;"><a class="nav-link"
+                            href="profile.html">Profile</a></li>
+                </ul>
+                <div class="d-flex gap-2" id="navAuthButtons"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="page-header contact-hero py-5">
+        <div class="container text-center" data-aos="fade-up">
+            <h1 class="display-4 fw-bold">Complete Your Booking</h1>
+            <p class="lead">Fill in the details below to confirm your phone booking</p>
+        </div>
+    </section>
+
+    <!-- ================= BOOKING FORM SECTION ================= -->
+    <section class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="booking-card p-4 rounded-4 shadow-sm">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-mobile-alt fa-3x text-gold mb-3"></i>
+                        <h3 id="bookingPhoneName" class="mb-2">Loading...</h3>
+                        <p class="text-muted" id="bookingPhonePrice"></p>
+                    </div>
+
+                    <form id="bookingForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="bookingFullName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="bookingEmail" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="bookingPhone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Alternate Phone</label>
+                                <input type="tel" class="form-control" id="bookingAltPhone">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Store Location *</label>
+                                <select class="form-select" id="bookingStore" required>
+                                    <option value="">Select a store</option>
+                                    <option value="New York">New York - 123 Luxury Avenue, Downtown, NY 10001</option>
+                                    <option value="Los Angeles">Los Angeles - 456 Sunset Blvd, LA 90028</option>
+                                    <option value="Chicago">Chicago - 789 Michigan Ave, Chicago, IL 60601</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Preferred Pickup Date *</label>
+                                <input type="date" class="form-control" id="bookingDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Preferred Pickup Time *</label>
+                                <select class="form-select" id="bookingTime" required>
+                                    <option value="">Select time slot</option>
+                                    <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                                    <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                                    <option value="12:00 PM - 1:00 PM">12:00 PM - 1:00 PM</option>
+                                    <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+                                    <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+                                    <option value="4:00 PM - 5:00 PM">4:00 PM - 5:00 PM</option>
+                                    <option value="5:00 PM - 6:00 PM">5:00 PM - 6:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Special Instructions (Optional)</label>
+                                <textarea class="form-control" rows="3" id="bookingInstructions"
+                                    placeholder="Any special requests or instructions..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Store Pickup Only:</strong> No payment required online. Pay when you collect your
+                            phone at the store.
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-premium flex-grow-1">Confirm Booking <i
+                                    class="fas fa-check-circle ms-2"></i></button>
+                            <a href="phones.html" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="mb-3"><i class="fas fa-mobile-alt me-2"></i>Prestige<span>Mobile</span></h4>
+                    <p class="text-muted mb-3">Redefining smartphone luxury with premium devices and exceptional service
+                        since 2020.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="phones.html">All Phones</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-5 col-md-12">
+                    <h6 class="mb-3">Get In Touch</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt me-3 mt-1 text-gold"></i>
+                            <span>123 Luxury Avenue, Downtown, New York, NY 10001</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center">
+                            <i class="fas fa-phone-alt me-3 text-gold"></i>
+                            <span>+1 (800) 456-7890</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center">
+                            <i class="fas fa-envelope me-3 text-gold"></i>
+                            <span>hello@prestigemobile.com</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center">
+                            <i class="fas fa-clock me-3 text-gold"></i>
+                            <span>Mon-Sat: 9AM - 8PM | Sunday: Closed</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0 small copyright-text">© 2026 All rights reserved. | Developed by HK software Services
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-sign-in-alt me-2 text-gold"></i>Welcome Back</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3"><label class="form-label">Email address</label><input type="email"
+                                class="form-control" id="loginEmail" required></div>
+                        <div class="mb-4"><label class="form-label">Password</label><input type="password"
+                                class="form-control" id="loginPassword" required></div>
+                        <button type="submit" class="btn btn-premium w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">Don't have an account? <a href="#" data-bs-toggle="modal"
+                            data-bs-dismiss="modal" data-bs-target="#signupModal">Sign up</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="signupModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-user-plus me-2 text-gold"></i>Create Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="mb-3"><label class="form-label">Full Name</label><input type="text"
+                                class="form-control" id="signupName" required></div>
+                        <div class="mb-3"><label class="form-label">Email address</label><input type="email"
+                                class="form-control" id="signupEmail" required></div>
+                        <div class="mb-4"><label class="form-label">Password</label><input type="password"
+                                class="form-control" id="signupPassword" required></div>
+                        <button type="submit" class="btn btn-premium w-100">Register</button>
+                    </form>
+                    <div class="text-center mt-3">Already have an account? <a href="#" data-bs-toggle="modal"
+                            data-bs-dismiss="modal" data-bs-target="#loginModal">Login</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-bold">Privacy Policy</h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>We value your privacy. All personal data stored locally in your browser.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-bold">Terms & Conditions</h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Bookings require store visit for payment & pickup.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="paymentModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center">
+                <h4>Complete Your Booking</h4>
+                <p id="paymentPhone"></p>
+                <button class="btn btn-premium" id="payNowBtn">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <i class="fas fa-check-circle fa-4x text-gold mb-3"></i>
+                <h4 class="fw-bold">Booking Confirmed!</h4>
+                <p>Your phone has been booked successfully. Please visit our store to complete payment and collect your
+                    phone.</p>
+                <div class="alert alert-info mt-3">
+                    <strong>Booking ID:</strong> <span id="successBookingId"></span>
+                </div>
+                <button class="btn btn-premium mt-3" data-bs-dismiss="modal"
+                    onclick="window.location.href='profile.html'">Go to My Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

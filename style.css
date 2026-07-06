@@ -1,0 +1,933 @@
+/* ========== COMPLETE STYLESHEET - SIMPLE & MODERN ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #ffffff;
+    color: #1a1a2e;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* ========== COLOR VARIABLES ========== */
+:root {
+    --primary: #6c3bc9;
+    --primary-light: #8b5cf6;
+    --primary-dark: #5b21b6;
+    --gray-50: #fafafa;
+    --gray-100: #f4f4f5;
+    --gray-200: #e4e4e7;
+    --gray-300: #d4d4d8;
+    --gray-600: #52525b;
+    --gray-700: #3f3f46;
+    --gray-900: #18181b;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+}
+
+.text-gold {
+    color: var(--primary) !important;
+}
+
+.bg-gold {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar-brand {
+    color: var(--gray-900) !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.navbar-brand span {
+    color: var(--primary);
+}
+
+.nav-link {
+    color: var(--gray-600) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.2s;
+    padding: 8px 16px !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary) !important;
+    background: var(--gray-50);
+}
+
+.navbar-toggler {
+    border: 1px solid var(--gray-200);
+}
+
+.navbar-toggler-icon {
+    filter: invert(0.3);
+}
+
+/* ========== BUTTONS ========== */
+.btn-premium {
+    background: var(--primary);
+    border: none;
+    color: white;
+    font-weight: 500;
+    padding: 10px 28px;
+    border-radius: 30px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.btn-premium:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    color: white;
+}
+
+.btn-outline-gold {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 0.85rem;
+}
+
+.btn-outline-gold:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-outline-light {
+    border: 1px solid var(--gray-300);
+    color: var(--gray-700);
+    background: transparent;
+    border-radius: 30px;
+}
+
+.btn-outline-light:hover {
+    background: var(--gray-100);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-premium-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    border-radius: 40px;
+    padding: 10px 28px;
+    transition: 0.3s;
+}
+
+.btn-premium-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ========== HERO SECTIONS - PURPLE GRADIENT FOR ALL PAGES ========== */
+.hero-section {
+    background: linear-gradient(135deg, #6c3bc9 0%, #8b5cf6 50%, #a78bfa 100%) !important;
+    color: white;
+    padding: 60px 0;
+}
+
+.hero-section .badge.bg-gold {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+.hero-section .btn-outline-light {
+    border-color: white;
+    color: white;
+}
+
+.hero-section .btn-outline-light:hover {
+    background: white;
+    color: var(--primary);
+}
+
+.hero-section .text-gold {
+    color: white !important;
+}
+
+.hero-section .display-3,
+.hero-section .lead {
+    color: white;
+}
+
+.floating-icon {
+    animation: float 3s ease-in-out infinite;
+    color: white;
+    opacity: 0.9;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    background: linear-gradient(135deg, #faf5ff, #ffffff);
+    padding: 50px 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.page-header h1 {
+    color: var(--gray-900);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.page-header .lead {
+    color: var(--gray-600);
+    font-size: 1.1rem;
+}
+
+/* ========== HERO GRADIENT FOR ALL INNER PAGES ========== */
+.contact-hero,
+.about-hero,
+.phones-hero {
+    background: linear-gradient(135deg, #6c3bc9 0%, #8b5cf6 50%, #a78bfa 100%) !important;
+    border-bottom: none !important;
+}
+
+.contact-hero h1,
+.about-hero h1,
+.phones-hero h1 {
+    color: white !important;
+}
+
+.contact-hero .lead,
+.about-hero .lead,
+.phones-hero .lead {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ========== SECTION TITLES ========== */
+.section-title {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--gray-900);
+    margin-bottom: 15px;
+}
+
+.section-title:after {
+    display: none;
+}
+
+/* ========== CARDS ========== */
+.phone-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.25s;
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.phone-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08);
+    border-color: var(--primary-light);
+}
+
+.phone-img {
+    background: var(--gray-50);
+    padding: 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.phone-img img {
+    max-height: 130px;
+    object-fit: contain;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.card-text {
+    color: var(--gray-600) !important;
+    font-size: 0.85rem;
+}
+
+.price {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+/* ========== BRAND ITEMS ========== */
+.brand-item {
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 16px;
+    transition: 0.2s;
+    border: 1px solid var(--gray-200);
+}
+
+.brand-item:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.brand-item i {
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+.brand-item p {
+    color: var(--gray-600);
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ========== SERVICE CARDS ========== */
+.service-card,
+.mission-card,
+.team-card,
+.faq-item {
+    background: #ffffff;
+    border-radius: 16px;
+    transition: 0.2s;
+    border: 1px solid var(--gray-200);
+    padding: 24px;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-light);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gray-50);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.service-icon i {
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+/* ========== TESTIMONIAL CARDS ========== */
+.testimonial-card {
+    background: #ffffff;
+    border-radius: 20px;
+    transition: 0.2s;
+    border: 1px solid var(--gray-200);
+    padding: 28px 20px;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-md);
+}
+
+.testimonial-img img {
+    border: 3px solid var(--primary-light);
+    padding: 3px;
+}
+
+.stars {
+    color: #f59e0b;
+    font-size: 0.9rem;
+}
+
+.testimonial-card p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ========== MISSION CARDS ========== */
+.mission-card {
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.mission-card i {
+    color: var(--primary);
+}
+
+.mission-card h4 {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--gray-900);
+}
+
+.mission-card p {
+    color: var(--gray-600);
+}
+
+/* ========== FEATURE BOXES ========== */
+.feature-box {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+    padding: 28px 20px;
+    transition: all 0.25s;
+}
+
+.feature-box:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.feature-box i {
+    color: var(--primary);
+}
+
+.feature-box h5 {
+    font-weight: 600;
+    margin: 15px 0 10px;
+    color: var(--gray-900);
+}
+
+.feature-box p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+}
+
+/* ========== TEAM CARDS ========== */
+.team-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+    padding: 24px;
+    transition: all 0.25s;
+}
+
+.team-card:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-3px);
+}
+
+.team-img img {
+    border: 3px solid var(--primary-light);
+    padding: 3px;
+}
+
+.team-card h5 {
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    color: var(--gray-900);
+}
+
+.team-card p {
+    color: var(--gray-600);
+    font-size: 0.85rem;
+}
+
+/* ========== ABOUT STATS ========== */
+.about-stats {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+    padding: 28px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.about-stats .text-muted {
+    font-size: 0.85rem;
+}
+
+/* ========== FAQ ITEMS ========== */
+.faq-item {
+    transition: all 0.25s;
+}
+
+.faq-item:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.faq-item h6 {
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.faq-item p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: var(--gray-900) !important;
+    color: #a1a1aa;
+}
+
+.footer a {
+    color: #a1a1aa;
+    transition: 0.2s;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.footer h4,
+.footer h6 {
+    color: white;
+    font-weight: 600;
+}
+
+.footer h4 span {
+    color: var(--primary);
+}
+
+.footer h4 {
+    font-size: 1.3rem;
+}
+
+.footer h6 {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.08);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+
+.social-icons a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.footer hr {
+    background: rgba(255, 255, 255, 0.08);
+    margin: 20px 0;
+}
+
+.copyright-text {
+    color: #7a7a8a;
+    font-size: 0.8rem;
+}
+
+.footer .list-unstyled li {
+    margin-bottom: 10px;
+}
+
+.footer .d-flex i {
+    min-width: 20px;
+}
+
+/* ========== PROFILE PAGE ========== */
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.profile-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+}
+
+.stat-box {
+    background: var(--gray-50);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.stat-box span {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+#bookedPhonesList .list-group-item {
+    background: #ffffff;
+    border-color: var(--gray-200);
+}
+
+.alert-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+    border-radius: 12px;
+}
+
+/* ========== FILTER BAR ========== */
+.filter-bar {
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.filter-bar input:focus,
+.filter-bar select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+/* ========== CONTACT PAGE ========== */
+.contact-info-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+    padding: 28px;
+}
+
+.contact-info-card input,
+.contact-info-card select,
+.contact-info-card textarea {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.contact-info-card input:focus,
+.contact-info-card select:focus,
+.contact-info-card textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 59, 201, 0.08);
+}
+
+.contact-info-card label {
+    color: var(--gray-700);
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+.contact-detail {
+    text-align: center;
+    padding: 12px;
+}
+
+.contact-detail h6 {
+    color: var(--gray-900);
+    font-weight: 600;
+    margin: 8px 0 4px;
+}
+
+.contact-detail p {
+    color: var(--gray-600);
+    font-size: 0.8rem;
+}
+
+/* ========== MODALS ========== */
+.modal-content {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+}
+
+.modal-header {
+    border-bottom-color: var(--gray-200);
+}
+
+.modal-body .form-control {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+}
+
+.modal-body .form-control:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 59, 201, 0.08);
+}
+
+/* ========== ALERTS ========== */
+.alert-success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border-color: #d1fae5;
+    border-radius: 12px;
+}
+
+.alert-danger {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border-color: #fee2e2;
+    border-radius: 12px;
+}
+
+.alert-info {
+    background-color: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+    border-radius: 12px;
+}
+
+/* ========== LOADER ========== */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* ========== LOGO TEXT ========== */
+.logo-text {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+@media (max-width: 992px) {
+    .hero-section {
+        padding: 40px 0;
+    }
+
+    .hero-section .display-3 {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .footer .row>div {
+        margin-bottom: 30px;
+    }
+
+    .contact-hero h1,
+    .about-hero h1,
+    .phones-hero h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    .hero-section .display-3 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section .lead {
+        font-size: 0.95rem;
+    }
+
+    .btn-premium {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+
+    .phone-card .card-title {
+        font-size: 1rem;
+    }
+
+    .price {
+        font-size: 1.1rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .page-header .lead {
+        font-size: 0.9rem;
+    }
+
+    .footer {
+        text-align: center;
+    }
+
+    .footer .d-flex {
+        justify-content: center;
+    }
+
+    .social-icons {
+        text-align: center;
+    }
+
+    .contact-detail {
+        margin-bottom: 16px;
+    }
+
+    .footer .list-unstyled li {
+        text-align: center;
+    }
+
+    .footer .d-flex {
+        justify-content: center !important;
+    }
+
+    .contact-hero h1,
+    .about-hero h1,
+    .phones-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .contact-hero .lead,
+    .about-hero .lead,
+    .phones-hero .lead {
+        font-size: 0.9rem;
+    }
+
+    .mission-card {
+        padding: 24px 16px;
+    }
+
+    .feature-box {
+        padding: 20px 16px;
+    }
+
+    .team-card {
+        margin-bottom: 20px;
+    }
+
+    .hero-section .d-flex.gap-4 {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .testimonial-card {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section .d-flex {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-section .d-flex .btn {
+        width: 100%;
+    }
+
+    .hero-section .mt-4.d-flex {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .brands-slider .col-6 {
+        margin-bottom: 12px;
+    }
+
+    .testimonial-card {
+        margin-bottom: 15px;
+    }
+
+    .filter-bar .row>div {
+        margin-bottom: 10px;
+    }
+
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .footer h4 {
+        font-size: 1.2rem;
+    }
+
+    .contact-hero h1,
+    .about-hero h1,
+    .phones-hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========== UTILITY ========== */
+.shadow-sm {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.rounded-4 {
+    border-radius: 20px !important;
+}
+
+.text-muted {
+    color: var(--gray-600) !important;
+}

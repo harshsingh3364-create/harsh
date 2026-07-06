@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EUPHORIA | My Profile - Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.png">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div id="loader">Loading...</div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-mobile-alt me-2"></i>Prestige<span>Mobile</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="phones.html">Phones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <!-- Profile link - shown only when user is logged in via JS -->
+                    <li class="nav-item" id="profileNavItem" style="display: none;"><a class="nav-link active"
+                            href="profile.html">Profile</a></li>
+                </ul>
+                <div class="d-flex gap-2" id="navAuthButtons"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PROFILE HERO SECTION ================= -->
+    <section class="page-header contact-hero py-5">
+        <div class="container text-center" data-aos="fade-up">
+            <h1 class="display-4 fw-bold">My Profile</h1>
+            <p class="lead">Manage your bookings and account details</p>
+        </div>
+    </section>
+
+    <!-- ================= PROFILE CONTENT ================= -->
+    <section class="container my-5">
+        <div class="row g-4">
+            <!-- Left Column - Profile Card -->
+            <div class="col-lg-4" data-aos="fade-right">
+                <div class="card profile-card shadow-sm border-0 p-4 text-center">
+                    <div class="avatar-circle mx-auto mb-3">
+                        <i class="fas fa-user fa-3x"></i>
+                    </div>
+                    <h4 id="profileName">Guest User</h4>
+                    <p id="profileEmail" class="text-muted">Not logged in</p>
+                    <hr>
+                    <div class="profile-stats">
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <span id="bookingCount">0</span><br>
+                                    <small>Bookings</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <span><i class="fas fa-store"></i></span><br>
+                                    <small>Store Pickup</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-store me-2"></i> Book online, pay & collect at store
+                    </div>
+                    <button class="btn btn-danger btn-sm w-100 d-none" id="profileLogoutBtn">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column - Booked Phones -->
+            <div class="col-lg-8" data-aos="fade-left">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-transparent fw-bold border-0 pt-3">
+                        <i class="fas fa-bookmark me-2 text-gold"></i>My Booked Phones
+                    </div>
+                    <div class="card-body" id="bookedPhonesList">
+                        <p class="text-muted">No bookings yet. Browse phones and book your favourite.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RECOMMENDATIONS SECTION ================= -->
+    <section class="container my-5" id="recommendationsSection" style="display: none;">
+        <div class="text-center mb-4" data-aos="fade-up">
+            <h2 class="section-title">Recommended For You</h2>
+            <p class="text-muted">Based on your interests</p>
+        </div>
+        <div class="row g-4" id="recommendedGrid" data-aos="fade-up" data-aos-delay="100"></div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="mb-3"><i class="fas fa-mobile-alt me-2"></i>Prestige<span>Mobile</span></h4>
+                    <p class="text-muted mb-3" style="max-width: 300px;">Redefining smartphone luxury with premium
+                        devices and exceptional service since 2020.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="phones.html">All Phones</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-5 col-md-12">
+                    <h6 class="mb-3">Get In Touch</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt me-3 mt-1 text-gold"></i>
+                            <span>123 Luxury Avenue, Downtown, New York, NY 10001</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center">
+                            <i class="fas fa-phone-alt me-3 text-gold"></i>
+                            <span>+1 (800) 456-7890</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center">
+                            <i class="fas fa-envelope me-3 text-gold"></i>
+                            <span>hello@prestigemobile.com</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center">
+                            <i class="fas fa-clock me-3 text-gold"></i>
+                            <span>Mon-Sat: 9AM - 8PM | Sunday: Closed</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0 small copyright-text">© 2026 All rights reserved. | Developed by HK software Services
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-sign-in-alt me-2 text-gold"></i>Welcome Back</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3"><label class="form-label">Email address</label><input type="email"
+                                class="form-control" id="loginEmail" required></div>
+                        <div class="mb-4"><label class="form-label">Password</label><input type="password"
+                                class="form-control" id="loginPassword" required></div>
+                        <button type="submit" class="btn btn-premium w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">Don't have an account? <a href="#" data-bs-toggle="modal"
+                            data-bs-dismiss="modal" data-bs-target="#signupModal">Sign up</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-user-plus me-2 text-gold"></i>Create Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="mb-3"><label class="form-label">Full Name</label><input type="text"
+                                class="form-control" id="signupName" required></div>
+                        <div class="mb-3"><label class="form-label">Email address</label><input type="email"
+                                class="form-control" id="signupEmail" required></div>
+                        <div class="mb-4"><label class="form-label">Password</label><input type="password"
+                                class="form-control" id="signupPassword" required></div>
+                        <button type="submit" class="btn btn-premium w-100">Register</button>
+                    </form>
+                    <div class="text-center mt-3">Already have an account? <a href="#" data-bs-toggle="modal"
+                            data-bs-dismiss="modal" data-bs-target="#loginModal">Login</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-bold">Privacy Policy</h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>We value your privacy. All personal data stored locally in your browser. No third-party sharing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-bold">Terms & Conditions</h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>By using EUPHORIA, you agree to demo terms. Bookings require store visit for payment & pickup.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center">
+                <h4>Complete Your Booking</h4>
+                <p id="paymentPhone"></p>
+                <button class="btn btn-premium" id="payNowBtn">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
